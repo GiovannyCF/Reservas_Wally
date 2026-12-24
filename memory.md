@@ -1,10 +1,7 @@
-# Estado de Sport Wally
-## 2026-12-24 · Demo lista para presentar
-El mapa, el pago simulado, Mis reservas y Administración comparten datos locales. No hay cobros reales ni sincronización de equipos. Las guías están en docs y no forman parte de la web.
+# SPORT 3 · 24/12/2026
 
-README.md presenta el proyecto para GitHub y usa cuatro capturas de .github/assets. Al publicar, incluir esta carpeta y el logotipo de src/assets. Se validaron 51 referencias locales, pnpm test y pnpm build. En la última comprobación de la interfaz, Edge completó el recorrido a 320, 390, 1024 y 1440 px con servidor y a 1366 px con el archivo portátil.
+**Tarea terminada.** Mejorar exclusivamente la apariencia de los jugadores de Wally. En src/components/mapa/escena3d, atletaWally.js genera los ocho modelos con uniformes, dorsales y rodilleras. EquipoWally.jsx coordina apoyos, recepción y salto con el balón. Complejo.jsx los utiliza en las tres canchas Wally. Se conservaron Jugadores.jsx para fútbol, la cámara, la distribución 75/25, los filtros administrativos y los datos locales.
 
-Para presentar, abrir dist/Sport-Wally.html o ejecutar pnpm preview. Elegir mañana a las 20:00, cancha 2. Para repetir, usar Administración y Reiniciar demo. Las tarifas, el horario y los ejemplos son ficticios y están en src/data/demo.js. El plano original se basa en la descripción de la referencia, sin verificación visual del video.
+**Verificación.** Pasaron pnpm test (12), pnpm build y pnpm test:ui. Se revisaron las vistas de Wally en Edge con ampliación, escritorio y móvil simulado. Se confirmó la versión compilada en http://127.0.0.1:4174/ y se regeneró dist/SPORT-3.html. Sin bloqueos, prueba en teléfono físico ni publicación externa.
 
-## Cloudflare Workers
-La configuración de reservas-wally está en wrangler.jsonc. Se verificaron la compilación, el despliegue simulado y las rutas con Wrangler local. Para la primera publicación desde main, seguir la sección de Cloudflare de docs/instalacion.md y comprobar el enlace público que entregue el panel. Los datos de la demo se mantienen separados por navegador y origen.
+**Próximo paso.** Revisar con el usuario la vista de Wally y esperar sus siguientes ajustes. Ver [inventario](docs/estructura.md) e [historial](docs/cambios.md).

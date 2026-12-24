@@ -1,12 +1,18 @@
-# Reserva y seña simulada
-La persona elige una cancha libre, verifica la hora, introduce un nombre ficticio y confirma el pago simulado. Se pide una confirmación explícita para poder volver al resumen sin bloquear una cancha. No hay pasarela de pagos.
+# Reservas y pagos
 
-Cada turno comienza en una hora entera y dura 60 minutos. Se admite la franja en curso. La última termina a medianoche. Los valores de ejemplo son Bs 80 por hora y Bs 40 de seña. Editar precio y anticipo en src/data/demo.js manteniendo la relación de la mitad o ajustar también el texto del formulario.
+Los valores iniciales se tomaron de la [web temporal de SPORT 3](https://sport3-4mkb.vercel.app/). El prototipo permite elegir directamente la cancha y combinar horas.
 
-## Regla de disponibilidad
-Reserva.jsx conserva el turno durante todo el diálogo. almacenamiento.js vuelve a leer los datos al guardar. disponibilidad.js rechaza nombres en blanco, horas anteriores y otra reserva con la misma fecha, hora y cancha. La confirmación ofrece abrir el panel en la fecha elegida.
+| Deporte | 15 a 19 h | 19 a 22 h |
+|---|---:|---:|
+| Fútbol 5 al aire libre | Bs 120/h | Bs 150/h |
+| Wally techado | Bs 60/h | Bs 60/h |
 
-## Prueba
-Cancelar antes del pago y verificar que el turno siga libre. Repetir, confirmar y recargar. Consultar el mismo horario y Mis reservas. El turno debe figurar bloqueado y aparecer una sola vez. Ver [almacenamiento](almacenamiento.md).
+Se utiliza la hora del dispositivo. El calendario del cliente muestra hoy y los 30 días siguientes. La última hora inicial por defecto es 21 h. Un intervalo se admite solo si cabe completo en el horario disponible. De 18 a 20 h, Fútbol cuesta Bs 270. Dos reservas consecutivas pueden compartir la hora de fin e inicio.
 
-[Índice](indice.md)
+1. Elegir fecha, hora, duración y cancha. El selector y el mapa indican las opciones libres.
+2. Indicar nombre ficticio, jugadores previstos y confirmados. El aporte divide el total entre los previstos. El conteo de participantes es informativo.
+3. Revisar el pago configurado. La seña es la mitad, el QR completo cubre todo y el pago en cancha deja el saldo íntegro. El QR codifica un texto de demostración.
+4. Con aprobación automática se confirma y se registra el importe simulado. Con revisión manual el turno queda bloqueado hasta aprobar, rechazar o agotar el plazo. El vencimiento se calcula aunque se cierre la pestaña.
+5. Consultar Mis reservas. La invitación de un turno confirmado se puede copiar o abrir en WhatsApp. El usuario elige al destinatario y realiza el envío.
+
+[Administración](administracion.md) · [Índice](indice.md)

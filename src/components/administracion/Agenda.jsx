@@ -1,88 +1,137 @@
-import { useState } from 'react'
-import { ChevronLeft, ChevronRight, CalendarDays } from 'lucide-react'
-import { canchas, horas } from '../../data/demo'
-import { formato, reloj, sumar, turno } from '../../reservas/disponibilidad'
+import { cancha } from '../../data/canchas'
+import { reloj, estado, monto, duracionTexto, vigente } from '../../reservas/disponibilidad'
+import { saldo } from '../../reservas/motor'
+import { EstadoReserva } from '../comunes/Turno'
+import { Plus } from 'lucide-react'
 
-export default function Agenda({ fecha, datos, cambiar }) {
-  const [cancha, filtrar] = useState('')
-  const filas = horas
-    .flatMap((h) => turno(datos, fecha, h))
-    .filter((r) => !cancha || r.cancha === Number(cancha))
+export function Agenda({ lista, fecha, turnos, filas, abrir, db, ahora }) {
+  const visibles = [
+    ...new Set([
+      ...turnos,
+      ...filas.flatMap((r) => Array.from({ length: r.duracion }, (_, i) => r.hora + i)),
+    ]),
+  ].sort((a, b) => a - b)
   return (
-    <section className="agenda">
-      <div className="filtros flex flex-wrap items-center gap-3">
-        <div className="flex items-center gap-1">
-          <button
-            className="icono"
-            aria-label="Día anterior"
-            onClick={() => cambiar(sumar(fecha, -1))}
-          >
-            <ChevronLeft />
-          </button>
-          <label>
-            <CalendarDays />
-            {formato(fecha, { day: 'numeric', month: 'short', year: 'numeric' })}
-            <input
-              type="date"
-              aria-label="Fecha de agenda"
-              value={fecha}
-              onChange={(e) => {
-                if (e.target.value) cambiar(e.target.value)
-              }}
-            />
-          </label>
-          <button
-            className="icono"
-            aria-label="Día siguiente"
-            onClick={() => cambiar(sumar(fecha, 1))}
-          >
-            <ChevronRight />
-          </button>
-        </div>
-        <select
-          aria-label="Filtrar por cancha"
-          value={cancha}
-          onChange={(e) => filtrar(e.target.value)}
-        >
-          <option value="">Todas las canchas</option>
-          {canchas.map((c) => (
-            <option key={c} value={c}>
-              Cancha {c}
-            </option>
-          ))}
-        </select>
-        <strong className="ml-auto text-sm text-suave">
-          {filas.length} reservas · Bs {filas.reduce((s, r) => s + r.sena, 0)} en señas
-        </strong>
-      </div>
-      <table>
+    <div className="bloque tabla">
+      <table className="cuadricula">
         <thead>
           <tr>
-            <th>Turno</th>
-            <th>Cancha</th>
-            <th>Cliente</th>
-            <th>Seña simulada</th>
-            <th>Saldo</th>
+            <th>Hora</th>
+            {lista.map((c) => (
+              <th key={c.id}>{c.nombre}</th>
+            ))}
           </tr>
         </thead>
         <tbody>
-          {filas.map((r) => (
-            <tr key={r.hora + '-' + r.cancha} className={r.demo ? '' : 'nueva'}>
-              <td>
-                {reloj(r.hora)} – {reloj(r.hora + 1)}
-              </td>
-              <td>Cancha {r.cancha}</td>
-              <td>
-                {r.nombre}
-                {!r.demo && <small>Mi reserva</small>}
-              </td>
-              <td>Bs {r.sena} · Pagada</td>
-              <td>Bs {r.precio - r.sena}</td>
+          {visibles.map((h) => (
+            <tr key={h}>
+              <th>{reloj(h)}</th>
+              {lista.map((c) => {
+                const r = filas.find(
+                  (r) => r.idCancha === c.id && r.hora <= h && r.hora + r.duracion > h,
+                )
+                const p = db.config.canchas[c.id]
+                const enHorario = p.abierto && p.inicio <= h && h < p.fin
+                return (
+                  <td key={c.id}>
+                    {r ? (
+                      <button
+                        className={'celda ' + r.estado}
+                        onClick={() =>
+                          abrir({ id: r.id, tipo: r.estado === 'pendiente' ? 'aprobar' : 'editar' })
+                        }
+                      >
+                        <strong>{r.nombre}</strong>
+                        <small>
+                          {r.estado === 'pendiente'
+                            ? 'En revisión'
+                            : saldo(r)
+                              ? 'Saldo ' + monto(saldo(r))
+                              : 'Pagada'}
+                        </small>
+                      </button>
+                    ) : (
+                      <button
+                        className="celda"
+                        disabled={!enHorario || !vigente(fecha, h, ahora)}
+                        onClick={() =>
+                          abrir({ tipo: 'crear', dato: { idCancha: c.id, hora: h, fecha } })
+                        }
+                      >
+                        {enHorario ? (
+                          <>
+                            <Plus size={14} />
+                            Libre
+                          </>
+                        ) : (
+                          'Cerrada'
+                        )}
+                      </button>
+                    )}
+                  </td>
+                )
+              })}
             </tr>
           ))}
         </tbody>
       </table>
-      {!filas.length && <p className="text-center py-12">No hay reservas para esta selección.</p>}
+    </div>
+  )
+}
+export function Reservas({ filas, abrir, ahora }) {
+  return (
+    <section className="bloque listado">
+      {!filas.length && <p className="vacio">No hay reservas para esta fecha.</p>}
+      {filas.map((r) => {
+        const s = estado(r, ahora)
+        const boton = (tipo, texto) => (
+          <button className="mini" onClick={() => abrir({ id: r.id, tipo })}>
+            {texto}
+          </button>
+        )
+        return (
+          <article key={r.id} className="registro">
+            <div>
+              <strong>
+                {cancha(r.idCancha).nombre} · {duracionTexto(r)}
+              </strong>
+              <p className="break-words">
+                {r.nombre}
+                {r.origen === 'cliente' ? ' · Mi reserva' : ''}
+              </p>
+              <small>
+                {r.confirmados}/{r.personas} jugadores · Total {monto(r.total)}
+                {r.cancelacion
+                  ? ' · ' + r.cancelacion.opcion + ' ' + monto(r.cancelacion.importe)
+                  : ''}
+              </small>
+            </div>
+            <div>
+              <EstadoReserva r={r} ahora={ahora} />
+              {s === 'confirmada' && (
+                <small className="block mt-1">
+                  Abonado {monto(r.pagado)} · Saldo {monto(saldo(r))}
+                </small>
+              )}
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {s === 'pendiente' && (
+                <>
+                  {boton('aprobar', 'Aprobar')}
+                  {boton('rechazar', 'Rechazar')}
+                </>
+              )}
+              {s === 'confirmada' && (
+                <>
+                  {saldo(r) > 0 && boton('cobrar', 'Cobrar saldo')}
+                  {boton('editar', 'Editar')}
+                  {boton('cancelar', 'Cancelar')}
+                </>
+              )}
+            </div>
+          </article>
+        )
+      })}
     </section>
   )
 }

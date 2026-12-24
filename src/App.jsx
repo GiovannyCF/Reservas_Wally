@@ -1,45 +1,41 @@
-import { useEffect, useState } from 'react'
-import { NavLink, Route, Routes, Navigate, useLocation } from 'react-router-dom'
-import { CalendarCheck, LayoutDashboard, Ticket, Volleyball } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { NavLink, Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { LayoutDashboard, Ticket, CalendarCheck } from 'lucide-react'
 import Canchas from './pages/Canchas'
 import Administracion from './pages/Administracion'
 import { useReservas } from './reservas/useReservas'
 import { diaLocal, inicial } from './reservas/disponibilidad'
-import Modal from './components/comunes/Modal'
 import Turno from './components/comunes/Turno'
-import logo from './assets/wally.svg?inline'
+import Modal from './components/comunes/Modal'
+import logo from './assets/sport3.png'
 
 export default function App() {
   const store = useReservas()
-  const [ahora, setAhora] = useState(() => new Date())
-  const [seleccion, cambiar] = useState(() => inicial())
+  const [seleccion, cambiar] = useState(() => inicial(store.db.config))
   const [historial, mostrar] = useState(false)
   const ruta = useLocation()
   useEffect(() => {
-    const id = setInterval(() => setAhora(new Date()), 15000)
-    return () => clearInterval(id)
-  }, [])
-  useEffect(() => {
     document.title =
-      (ruta.pathname === '/admin' ? 'Administración' : 'Reserva tu cancha') + ' · Sport Wally'
+      (ruta.pathname === '/admin' ? 'Administración' : 'Reserva tu cancha') + ' · SPORT 3'
+    mostrar(false)
   }, [ruta.pathname])
-  const props = { store, ahora, hoy: diaLocal(ahora), seleccion, cambiar }
+  const props = { ...store, hoy: diaLocal(new Date(store.ahora)), seleccion, cambiar }
+  const mias = store.db.reservas.filter((r) => r.origen === 'cliente')
   return (
     <>
-      <header>
+      <header className="principal">
         <div className="contenedor barra">
-          <NavLink to="/" className="marca" aria-label="Sport Wally, inicio">
-            <img src={logo} alt="" />
-            Sport<span>Wally</span>
+          <NavLink to="/" className="marca" aria-label="SPORT 3, inicio">
+            <img src={logo} alt="SPORT 3" />
           </NavLink>
-          <nav aria-label="Navegación principal">
+          <nav aria-label="Principal">
             <NavLink to="/" end>
-              <Volleyball />
-              Canchas
+              <CalendarCheck />
+              Reservar cancha
             </NavLink>
             <button onClick={() => mostrar(true)}>
               <Ticket />
-              Mis reservas{store.datos.length > 0 && <b>{store.datos.length}</b>}
+              Mis reservas{mias.length > 0 && <b>{mias.length}</b>}
             </button>
           </nav>
           <NavLink to="/admin" className="admin-link">
@@ -58,23 +54,16 @@ export default function App() {
       </main>
       {historial && (
         <Modal titulo="Mis reservas" cerrar={() => mostrar(false)}>
-          {store.datos.length === 0 ? (
+          {!mias.length ? (
             <div className="text-center py-6">
-              <CalendarCheck className="mx-auto mb-4 text-lima" size={36} />
+              <CalendarCheck className="mx-auto mb-4 naranja" size={36} />
               <p>Aún no tienes reservas en este navegador.</p>
               <NavLink to="/" className="accion mt-6" onClick={() => mostrar(false)}>
                 Ver canchas
               </NavLink>
             </div>
           ) : (
-            store.datos.map((d, i) => (
-              <article key={i} className="mb-5">
-                <Turno dato={d} />
-                <p className="mt-2 break-words">
-                  {d.nombre} · Seña simulada de Bs {d.sena}
-                </p>
-              </article>
-            ))
+            mias.map((r) => <Turno r={r} key={r.id} ahora={store.ahora} />)
           )}
         </Modal>
       )}

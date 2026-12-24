@@ -1,68 +1,71 @@
-import { CalendarDays, ChevronLeft, ChevronRight, Clock3 } from 'lucide-react'
-import { horas } from '../../data/demo'
-import { formato, sumar, reloj, vigente } from '../../reservas/disponibilidad'
-
-export default function Horario({ hoy, fecha, hora, elegir, ahora }) {
+import { CalendarDays, ChevronLeft, ChevronRight, Clock3, Timer } from 'lucide-react'
+import { formato, sumar, reloj, vigente, horario } from '../../reservas/disponibilidad'
+export default function Horario({ t, hoy, config, cambiar, ahora }) {
+  const { fecha, hora, duracion } = t
+  const hs = horario(config)
   const limite = sumar(hoy, 30)
   let inicio = hoy
   while (sumar(inicio, 4) < fecha) inicio = sumar(inicio, 5)
   if (sumar(inicio, 4) > limite) inicio = sumar(limite, -4)
-  const dias = Array.from({ length: 5 }, (_, i) => sumar(inicio, i))
-  const dia = (d) => elegir(d, vigente(d, hora, ahora) ? hora : ahora.getHours())
+  function elegir(d, h) {
+    if (!vigente(d, h, ahora)) h = hs.find((v) => vigente(d, v, ahora))
+    if (h === undefined) return
+    cambiar({ ...t, fecha: d, hora: h, duracion: Math.min(duracion, hs.at(-1) - h + 1) })
+  }
   return (
     <>
-      <div className="flex justify-between items-center">
-        <h2>
+      <div className="fila">
+        <h3>
           <CalendarDays />
           Fecha
-        </h2>
-        <div className="flex gap-1 items-center mes">
+        </h3>
+        <div className="mes">
           <button
             className="icono"
+            onClick={() => elegir(sumar(inicio, -1), hora)}
             disabled={inicio === hoy}
-            onClick={() => dia(sumar(inicio, -1))}
             aria-label="Días anteriores"
           >
             <ChevronLeft />
           </button>
-          <span>{formato(fecha, { month: 'long', year: 'numeric' }).replace(' de ', ' ')}</span>
+          {formato(fecha, { month: 'long', year: 'numeric' }).replace(' de ', ' ')}
           <button
             className="icono"
-            disabled={dias[4] === limite}
-            onClick={() => dia(sumar(inicio, 5))}
+            onClick={() => elegir(sumar(inicio, 5), hora)}
+            disabled={sumar(inicio, 4) === limite}
             aria-label="Días siguientes"
           >
             <ChevronRight />
           </button>
         </div>
       </div>
-      <div className="dias grid grid-cols-5 gap-2" role="group" aria-label="Día de reserva">
-        {dias.map((d) => (
+      <div className="dias grid grid-cols-5 gap-2" role="group" aria-label="Fecha">
+        {Array.from({ length: 5 }, (_, i) => sumar(inicio, i)).map((d) => (
           <button
             key={d}
+            disabled={!vigente(d, hs.at(-1), ahora)}
             className="opcion"
             aria-label={formato(d)}
-            aria-pressed={fecha === d}
-            onClick={() => dia(d)}
+            aria-pressed={d === fecha}
+            onClick={() => elegir(d, hora)}
           >
-            <span>{d === hoy ? 'Hoy' : formato(d, { weekday: 'short' }).replace('.', '')}</span>
+            {d === hoy ? 'Hoy' : formato(d, { weekday: 'short' }).replace('.', '')}
             <b>{d.slice(-2)}</b>
           </button>
         ))}
       </div>
-      <div className="flex justify-between items-center">
-        <h2>
+      <div className="fila">
+        <h3>
           <Clock3 />
           Hora de inicio
-        </h2>
-        <span className="text-sm text-suave">60 min</span>
+        </h3>
       </div>
       <div className="horas grid grid-cols-4 gap-2" role="group" aria-label="Hora de inicio">
-        {horas.map((h) => (
+        {hs.map((h) => (
           <button
             className="opcion"
             key={h}
-            aria-pressed={h === hora}
+            aria-pressed={hora === h}
             disabled={!vigente(fecha, h, ahora)}
             onClick={() => elegir(fecha, h)}
           >
@@ -70,6 +73,25 @@ export default function Horario({ hoy, fecha, hora, elegir, ahora }) {
           </button>
         ))}
       </div>
+      <label className="fila">
+        <span className="sub">
+          <Timer />
+          Duración
+        </span>
+        <select
+          aria-label="Duración"
+          value={duracion}
+          onChange={(e) => cambiar({ ...t, duracion: +e.target.value })}
+        >
+          {hs
+            .filter((h) => h >= hora)
+            .map((h, i) => (
+              <option key={h} value={i + 1}>
+                {i + 1} h · hasta {reloj(h + 1)}
+              </option>
+            ))}
+        </select>
+      </label>
     </>
   )
 }

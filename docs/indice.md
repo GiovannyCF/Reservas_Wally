@@ -1,7 +1,7 @@
-# Guías de Sport Wally
+# Guías de SPORT 3
 Empezar con la [presentación del proyecto](../README.md), la [instalación](instalacion.md) y la [estructura](estructura.md).
 - [Mapa de canchas](canchas.md)
-- [Reservas y seña](reservas.md)
+- [Reservas y pagos](reservas.md)
 - [Administración](administracion.md)
 - [Componentes](componentes.md)
 - [Almacenamiento local](almacenamiento.md)

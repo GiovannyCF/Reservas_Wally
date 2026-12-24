@@ -1,7 +1,7 @@
-# Cómo presentar y ejecutar Sport Wally
+# Cómo presentar y ejecutar SPORT 3
 
 ## Presentación sin servidor
-Abrir **dist/Sport-Wally.html** con Edge o Chrome. Se puede copiar ese único archivo a otro equipo. Contiene los estilos, el código, la fuente y el logo. El navegador debe permitir el almacenamiento local. Al abrirlo como archivo, Administración usa la dirección `#/admin`.
+Abrir **dist/SPORT-3.html** con Edge o Chrome. Se puede copiar ese único archivo a otro equipo. Contiene los estilos, el código, la escena 3D, el plano, la fuente y el logo. Solo la apertura de WhatsApp requiere conexión. El navegador debe permitir el almacenamiento local. Al abrirlo como archivo, Administración usa la dirección `#/admin`.
 
 ## Desarrollo
 Instalar Node.js 22.12 o superior y pnpm. El proyecto se probó en Windows con Node 24 y pnpm 12. Desde Sport_Wally ejecutar:

@@ -1,43 +1,58 @@
 import { useState, useEffect } from 'react'
-import { leer, guardar, reiniciar, clave } from './almacenamiento.js'
+import { leer, clave, ejecutar } from './almacenamiento'
+import { semilla } from './motor'
 
 function cargar() {
   try {
-    return { datos: leer() }
+    return { db: leer() }
   } catch {
     return {
-      datos: [],
+      db: semilla(),
       error:
-        'No se pudieron leer las reservas. Habilita el almacenamiento local o reinicia la demo en Administración.',
+        'No se pudo leer el almacenamiento local. Para guardar cambios, habilita el almacenamiento o reinicia la demo.',
     }
   }
 }
 export function useReservas() {
-  const [estado, setEstado] = useState(cargar)
+  const [state, set] = useState(cargar)
+  const [ahora, tick] = useState(Date.now)
   useEffect(() => {
-    const sincronizar = (e) => {
-      if (!e.key || e.key === clave) setEstado(cargar())
+    const actualizar = () => tick(Date.now())
+    const sync = (e) => {
+      if (e.key === clave || !e.key) set(cargar())
     }
-    window.addEventListener('storage', sincronizar)
-    return () => window.removeEventListener('storage', sincronizar)
-  }, [])
-  function registrar(dato) {
+    const timer = setInterval(
+      actualizar,
+      state.db.reservas.some((r) => r.estado === 'pendiente') ? 1000 : 15000,
+    )
+    document.addEventListener('visibilitychange', actualizar)
+    window.addEventListener('storage', sync)
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', actualizar)
+      window.removeEventListener('storage', sync)
+    }
+  }, [state.db])
+  function hacer(accion) {
     try {
-      setEstado({ datos: guardar(dato) })
+      const db = ejecutar(accion, state.db.revision)
+      set({ db })
+      tick(Date.now())
+      return db
     } catch (e) {
-      setEstado(cargar())
-      throw e instanceof DOMException
-        ? new Error('No se pudo guardar. Comprueba el almacenamiento del navegador.')
-        : e
+      if (state.error && accion.tipo === 'reiniciar') {
+        try {
+          localStorage.removeItem(clave)
+          const db = leer()
+          set({ db })
+          return db
+        } catch {}
+      }
+      if (!state.error) set(cargar())
+      if (e instanceof DOMException || state.error)
+        throw Error('No se pudo guardar. Permite el almacenamiento local o reinicia la demo.')
+      throw e
     }
   }
-  function reset() {
-    try {
-      reiniciar()
-      setEstado({ datos: [] })
-    } catch {
-      setEstado({ ...estado, error: 'Habilita el almacenamiento del navegador para reiniciar.' })
-    }
-  }
-  return { ...estado, registrar, reset }
+  return { ...state, hacer, ahora }
 }

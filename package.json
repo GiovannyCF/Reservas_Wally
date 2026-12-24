@@ -1,5 +1,5 @@
 {
-  "name": "sport-wally",
+  "name": "sport-3",
   "packageManager": "pnpm@12.15.0",
   "private": true,
   "type": "module",
@@ -15,7 +15,10 @@
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.10.0",
     "lucide-react": "^0.562.0",
-    "@fontsource-variable/manrope": "^5.2.6"
+    "@fontsource-variable/montserrat": "^5.2.6",
+    "@react-three/fiber": "^9.4.0",
+    "three": "^0.182.0",
+    "qrcode": "^1.5.4"
   },
   "devDependencies": {
     "vite": "^7.3.0",

@@ -1,15 +1,13 @@
-# Componentes de interfaz
+# Componentes
 
-| Archivo dentro de src/components | Función y motivo |
-| --- | --- |
-| mapa/escena.js | Proyecta el complejo, las redes y las luces en canvas. Reutiliza el entorno para no redibujar la vegetación al cambiar de turno. |
-| mapa/Mapa.jsx | Sitúa controles accesibles sobre el plano y permite ampliarlo. |
-| reserva/Horario.jsx | Agrupa días y horas y deshabilita las franjas pasadas. |
-| reserva/Reserva.jsx | Mantiene el turno elegido entre el resumen, la seña y la confirmación. |
-| administracion/Agenda.jsx | Reúne reservas de ejemplo y locales para filtrar por fecha y cancha. |
-| comunes/Modal.jsx | Usa dialog nativo para gestionar foco, cierre con Escape y fondo inactivo. |
-| comunes/Turno.jsx | Reutiliza el mismo resumen de fecha, cancha y hora en la reserva y en el historial. |
+| Directorio | Componentes y función |
+|---|---|
+| [mapa](../src/components/mapa) | Mapa.jsx gestiona filtros, botones, vista ampliada y plano alternativo. |
+| [mapa/escena3d](../src/components/mapa/escena3d) | Complejo.jsx contiene cámara, iluminación, cubierta y campos. materiales.js genera superficies y geometría. Jugadores.jsx anima Fútbol. Para Wally, atletaWally.js construye los modelos articulados y EquipoWally.jsx anima a los ocho jugadores y el balón. |
+| [reserva](../src/components/reserva) | Horario.jsx controla el calendario, inicio y duración. Reserva.jsx organiza participantes, revisión, QR y comprobante. |
+| [comunes](../src/components/comunes) | Modal.jsx gestiona el diálogo y Turno.jsx reúne estado, datos del partido, participantes e invitación. |
+| [administracion](../src/components/administracion) | Agenda.jsx presenta la cuadrícula y la lista. Editor.jsx reúne operaciones por reserva. Informes.jsx calcula indicadores, caja y gráficos. Configuracion.jsx edita las reglas. |
 
-Para modificar la disponibilidad cambiar la lógica de src/reservas y comprobar tanto el mapa como la agenda. Para cambios visuales comprobar el foco y los anchos indicados en [pruebas](pruebas.md).
+El estado compartido vive en App. Las páginas reciben la selección y los datos del navegador. Los componentes llaman al motor de reservas antes de confirmar cambios. La escena 3D se carga bajo demanda y recibe el estado de cada cancha, sin gestionar cobros ni disponibilidad.
 
 [Índice](indice.md)

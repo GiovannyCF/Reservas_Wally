@@ -1,12 +1,22 @@
-# Agenda de administración
-Abrir Administración desde la cabecera o la confirmación. La agenda muestra la fecha elegida en Canchas. El selector de fecha y el filtro de cancha permiten localizar un turno sin alterar el mapa del cliente.
+# Administración
 
-El registro muestra el nombre, el turno, el pago simulado y el saldo. El total de señas se calcula sobre las filas filtradas. Las reservas creadas en el navegador se distinguen por el texto «Mi reserva».
+Abrir [la ruta administrativa](http://localhost:5173/admin) en el servidor de desarrollo o usar Administración en la demo. Los ejemplos se pueden editar y cancelar.
 
-## Reinicio
-Pulsar Reiniciar demo y confirmar. Desaparecen todas las reservas añadidas en ese navegador para esta demo. Se conservan los ejemplos iniciales. El panel no requiere contraseña, por lo que se deben usar datos ficticios.
+Elegir fecha y pulsar **Todas**, **Fútbol** o **Vóley**. Vóley reúne Wally 1, 2 y 3. Para ver una sola cancha, elegirla en la lista junto a los botones. Cambiar de deporte borra la selección individual y conserva la fecha. El filtro se mantiene al pasar de Reservas a Agenda, Resumen, Caja o Estadísticas. Nueva reserva propone la primera cancha del filtro.
 
-## Modificación y prueba
-src/pages/Administracion.jsx gestiona la fecha y la confirmación de reinicio. src/components/administracion/Agenda.jsx aplica filtros y calcula totales. Reservar un turno, verlo en el filtro correspondiente, cancelar el reinicio y luego confirmarlo para verificar ambos casos.
+| Sección | Uso |
+|---|---|
+| Resumen | Revisar solicitudes del día seleccionado y ocupación por horas confirmadas sobre horas habilitadas. |
+| Agenda | Pulsar un horario libre para crear una reserva o uno ocupado para consultar la solicitud o editarlo. Deslizar la tabla horizontalmente en móvil. |
+| Reservas | Aprobar, rechazar, cobrar el saldo, editar o cancelar según el estado. Las creadas por el encargado se confirman directamente. |
+| Caja | Consultar movimientos por fecha de pago. El saldo de turnos indica lo que falta cobrar de los partidos del día seleccionado. |
+| Estadísticas | Ver los últimos siete días de caja y el número de canchas con reserva confirmada por hora. |
+| Configuración | Ajustar modalidad de pago, confirmación y plazo global. Editar horario, mantenimiento y precios por cancha. |
+
+Al mover una reserva se comprueba el intervalo antes de guardar, se recalcula el precio y se respeta lo pagado. Si el nuevo importe es menor que el abono, primero hay que cancelar y resolver el dinero. Cambiar una tarifa no altera turnos ya registrados. Un cierre que afecte a turnos futuros requiere confirmación para conservarlos.
+
+Al cancelar, devolver genera un movimiento negativo, retener conserva el cobro y trasladar abona el importe a otra reserva confirmada con suficiente saldo sin crear ingresos. Para localizar el cobro de un partido de mañana hecho hoy, abrir Caja y pulsar Hoy.
+
+**Reiniciar demo** reemplaza las reservas, los movimientos y los ajustes de SPORT 3 del navegador por los ejemplos iniciales. Requiere confirmación.
 
 [Índice](indice.md)

@@ -1,0 +1,246 @@
+.secciones,
+.secciones button,
+.herramientas,
+.metricas,
+.celda {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.secciones {
+  border-bottom: 1px solid var(--linea);
+  margin-bottom: 20px;
+  overflow: auto;
+}
+.secciones button {
+  padding: 14px;
+  border-bottom: 3px solid transparent;
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: var(--gris);
+}
+.secciones button[aria-pressed='true'],
+.secciones button:hover {
+  color: var(--acento);
+  border-color: currentColor;
+}
+.herramientas,
+.metricas {
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.accion.compacta {
+  width: auto;
+  min-height: 42px;
+  padding: 9px 17px;
+  gap: 6px;
+  font-size: 0.94rem;
+}
+.herramientas .compacta {
+  margin-left: auto;
+}
+.herramientas .filtros button {
+  padding-inline: 12px;
+}
+@media (max-width: 960px) {
+  .herramientas .filtros {
+    width: 100%;
+  }
+  .herramientas .filtros button {
+    flex: 1;
+    padding-inline: 6px;
+  }
+}
+.metricas {
+  padding: 20px 28px;
+  gap: 16px;
+}
+.metricas div {
+  flex: 1 1 98px;
+}
+.metricas strong {
+  display: block;
+  font-size: 1.6rem;
+  letter-spacing: -0.04em;
+}
+.metricas div:first-child strong {
+  color: var(--acento);
+}
+.dos-columnas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.grafico,
+.config .bloque {
+  padding: 23px;
+}
+.grafico > div {
+  display: grid;
+  grid-template-columns: 46px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  margin-top: 17px;
+  font-size: 0.9rem;
+}
+.pista {
+  background: #323235;
+  height: 10px;
+  border-radius: 10px;
+}
+.pista > div {
+  background: var(--marca);
+  height: 100%;
+  border-radius: 10px;
+}
+.registro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 25% minmax(315px, 32%);
+  padding: 20px;
+  gap: 16px;
+  align-items: center;
+}
+.registro + .registro {
+  border-top: 1px solid var(--linea);
+}
+.registro > div:last-child {
+  justify-content: flex-end;
+}
+.registro p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+}
+.registro .mini,
+.mini {
+  font-size: 0.81rem;
+  min-height: 36px;
+}
+.tabla {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  text-align: left;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+td,
+th {
+  padding: 15px;
+  border-bottom: 1px solid var(--linea);
+  max-width: 300px;
+  overflow-wrap: anywhere;
+}
+td:nth-child(4) {
+  white-space: normal;
+}
+th {
+  background: #242426;
+}
+.cuadricula td {
+  padding: 4px;
+  min-width: 132px;
+}
+.cuadricula th {
+  text-align: center;
+}
+.cuadricula tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+.celda {
+  width: 100%;
+  flex-direction: column;
+  gap: 1px;
+  justify-content: center;
+  min-height: 62px;
+  border-radius: 9px;
+  font-size: 0.83rem;
+  background-color: #2b2b2d;
+}
+.celda strong {
+  white-space: normal;
+  word-break: break-word;
+}
+.celda.confirmada {
+  background: #25d3631c;
+}
+.celda.pendiente {
+  background: #f7941217;
+}
+.celda:not(:disabled):hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.vacio {
+  padding: 40px 14px;
+  text-align: center;
+  color: var(--gris);
+}
+.config [role='alert'] {
+  margin-top: 16px;
+}
+@media (max-width: 960px) {
+  .dos-columnas {
+    grid-template-columns: 100%;
+  }
+  .registro {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .registro > div:last-child {
+    justify-content: flex-start;
+  }
+  .secciones {
+    gap: 0;
+  }
+  .secciones button {
+    padding: 10px;
+    font-size: 0.82rem;
+  }
+  .herramientas {
+    gap: 7px;
+  }
+  .herramientas .compacta {
+    margin: 0;
+  }
+}
+@media (max-width: 600px) {
+  .metricas {
+    padding: 14px;
+    gap: 10px;
+  }
+  .metricas strong {
+    font-size: 1.25rem;
+  }
+  .metricas small {
+    font-size: 0.77rem;
+  }
+  .herramientas select,
+  .herramientas .compacta {
+    font-size: 0.8rem;
+    padding: 7px;
+  }
+  .config .bloque,
+  .grafico,
+  .registro {
+    padding: 15px;
+  }
+  .herramientas .icono {
+    width: 26px;
+  }
+  .herramientas input[type='date'] {
+    padding: 6px;
+  }
+  .secciones {
+    flex-wrap: wrap;
+  }
+  .secciones button {
+    justify-content: center;
+    flex: 1 0 30%;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.73rem;
+    padding-inline: 2px;
+  }
+}

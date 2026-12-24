@@ -1,31 +1,23 @@
-# Estructura y responsabilidades
+# Estructura de SPORT 3
 
-## Raíz
-| Archivo | Responsabilidad |
-| --- | --- |
-| [README.md](../README.md) | Presentación pública, recorrido de la demo y comandos de desarrollo. |
-| .github/assets/ | Capturas de escritorio y móvil para el README. |
-| [AGENTS.md](../AGENTS.md) | Convenciones de trabajo y enlaces para agentes. |
-| [memory.md](../memory.md) | Contexto actual y próximo paso. |
-| PRODUCT.md y DESIGN.md | Alcance del producto y criterios visuales. |
-| package.json y pnpm-lock.yaml | Comandos y dependencias reproducibles. |
-| pnpm-workspace.yaml | Habilita la instalación de esbuild. |
-| vite.config.js | Integra React y Tailwind con Vite. |
-| wrangler.jsonc | Configura la publicación de dist y las rutas de React en Cloudflare Workers. |
-| index.html | Entrada en español con contenedor de la aplicación. |
-| .gitignore | Excluye dependencias, compilación y capturas locales. |
-| scripts/portatil.js | Integra los recursos compilados en el HTML para presentación. |
+La aplicación compila desde la raíz. El paquete web y el portátil utilizan el mismo código.
 
-## Código en src/
-- main.jsx carga la fuente local, los estilos y el enrutador adecuado para servidor o archivo.
-- App.jsx monta la navegación, las rutas y el historial de Mis reservas. Comparte fecha y reservas para que ambas vistas reflejen los mismos turnos.
-- pages/Canchas.jsx organiza el mapa y la reserva en `/`. pages/Administracion.jsx presenta la agenda y el reinicio en `/admin`.
-- components agrupa [controles y presentación](componentes.md) por tarea.
-- data/demo.js define canchas, horarios, tarifas ficticias y agenda inicial.
-- reservas/disponibilidad.js resuelve horarios, fechas y conflictos. reservas/almacenamiento.js aísla el acceso al navegador. reservas/useReservas.js comunica los cambios a React.
-- styles/index.css reúne Tailwind, colores, adaptación móvil y estados de foco. assets/wally.svg contiene la marca.
+| Archivo o carpeta | Responsabilidad |
+|---|---|
+| [README.md](../README.md) y [.github/assets](../.github/assets) | Presentación pública y capturas. |
+| [AGENTS.md](../AGENTS.md), [memory.md](../memory.md) y [docs/](indice.md) | Producto y diseño, contexto actual, guías y cambios. |
+| [package.json](../package.json), pnpm-lock.yaml y pnpm-workspace.yaml | Comandos, dependencias y configuración de pnpm. |
+| [index.html](../index.html), [vite.config.js](../vite.config.js) y [scripts/portatil.js](../scripts/portatil.js) | Inicio, compilación y versión de archivo único. |
+| [wrangler.jsonc](../wrangler.jsonc) y .gitignore | Publicación estática y exclusiones locales. |
+| [src/main.jsx](../src/main.jsx) y [src/App.jsx](../src/App.jsx) | Router web o de archivo, navegación, historial y sesión compartida. |
+| [src/pages](../src/pages) | Canchas.jsx coordina la selección y la vista 3D. Administracion.jsx aplica el filtro de deporte y cancha a todas las secciones con fecha. |
+| [src/assets](../src/assets) | sport3.png y plano.png aportados por el proyecto. |
+| [src/data](../src/data) | canchas.js ubica los campos y demo.js define tarifas, nombres y configuración. |
+| [src/components](componentes.md) | Interfaz del mapa, reserva, elementos comunes y administración. En mapa/escena3d, [atletaWally.js](../src/components/mapa/escena3d/atletaWally.js) y [EquipoWally.jsx](../src/components/mapa/escena3d/EquipoWally.jsx) definen los jugadores de Wally. |
+| [src/reservas](../src/reservas) | disponibilidad.js calcula horarios y precios. motor.js valida cambios y caja. almacenamiento.js lee y persiste. useReservas.js sincroniza React. |
+| [src/styles](../src/styles) | index.css importa Tailwind y administracion.css y define los estilos compartidos. |
+| [tests](../tests) | reservas.test.js comprueba reglas y recorrido.js automatiza la presentación. |
 
-## Verificación y archivos generados
-[tests](pruebas.md) contiene las pruebas de lógica y de navegador. Vite escribe en dist, y las capturas de pruebas van a .test-output. No editar esos resultados directamente. Las guías y el historial viven en docs.
+`dist/`, `.test-output/`, `.wrangler/`, `.pnpm-store/` y `node_modules/` son carpetas locales generadas. No se versionan.
 
 [Índice](indice.md)

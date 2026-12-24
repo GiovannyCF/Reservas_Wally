@@ -1,12 +1,9 @@
-# Datos locales
-Sport Wally no necesita backend. Las reservas ficticias iniciales se calculan con turnosBase en src/data/demo.js. Las nuevas se guardan en localStorage con la clave `sport-wally.reservas.v1` como lista de objetos con cancha, fecha local, hora, nombre, precio y sena.
+# Datos del navegador
 
-src/reservas/almacenamiento.js lee, valida y escribe esa clave. El hook useReservas actualiza ambas vistas y escucha cambios del origen en otras pestañas. El reinicio usa removeItem solo para esta clave.
+El motor lee y guarda una sola instantánea en `sport3.demo.v1`. Incluye configuración, reservas, movimientos de caja y una revisión. La primera apertura genera ejemplos con fechas relativas. La clave de Sport Wally se conserva. El reinicio solo afecta a SPORT 3.
 
-## Límites
-No hay autenticación ni bloqueo transaccional entre navegadores. No se sincronizan equipos, perfiles o puertos distintos. Al abrir una copia del HTML local, la persistencia depende de cómo el navegador trate las rutas de archivo. Un perfil privado puede borrar los datos al cerrar. Usar únicamente nombres de ejemplo.
+Las vistas comparten el origen. Una pestaña recibe los cambios de otra mediante el evento storage. Antes de escribir se vuelve a leer la revisión y se comprueban conflictos. Esta comprobación permite detectar datos desactualizados, pero localStorage no ofrece transacciones entre equipos ni sincronización multiusuario.
 
-## Prueba
-Recargar la misma dirección tras reservar y verificar el historial. Reiniciar la demo y verificar que se conservan los ejemplos. Si el navegador impide guardar datos, comprobar sus permisos o usar el servidor local.
+Si el navegador bloquea el almacenamiento, habilitarlo para esta dirección. Si los datos están dañados, el reinicio desde Administración permite recuperar la demo con los ejemplos. Cambiar de dirección, puerto, archivo o perfil puede mostrar otra agenda. No almacenar datos personales ni información bancaria.
 
 [Índice](indice.md)
