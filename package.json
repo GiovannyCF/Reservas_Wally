@@ -1,5 +1,6 @@
 {
   "name": "sport-wally",
+  "packageManager": "pnpm@12.15.0",
   "private": true,
   "type": "module",
   "scripts": {

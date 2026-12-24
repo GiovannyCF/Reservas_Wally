@@ -16,3 +16,6 @@ Se registraron las reglas en AGENTS.md, el punto de continuidad en memory.md y l
 
 ## 2026-12-24 · Presentación del repositorio
 Se creó README.md con el recorrido de una reserva, la instalación, los comandos y enlaces al código. Se copiaron cuatro capturas de la demo a .github/assets para que GitHub pueda mostrarlas. Se actualizaron docs/indice.md y docs/estructura.md. Se verificaron 51 referencias locales, cuatro pruebas de lógica y la compilación.
+
+## 2026-12-24 · Despliegue desde GitHub
+Se configuró el Worker estático en wrangler.jsonc para servir la aplicación y permitir la recarga de /admin. Se fijó pnpm en package.json, se sincronizó pnpm-lock.yaml y se excluyeron archivos locales de Wrangler y de entorno en .gitignore. Se actualizaron las guías de instalación y estructura. Pasaron la instalación congelada, las cuatro pruebas, la compilación y la simulación de despliegue. Edge verificó ambas rutas y la recarga de la agenda con Wrangler local.

@@ -11,6 +11,7 @@
 | package.json y pnpm-lock.yaml | Comandos y dependencias reproducibles. |
 | pnpm-workspace.yaml | Habilita la instalación de esbuild. |
 | vite.config.js | Integra React y Tailwind con Vite. |
+| wrangler.jsonc | Configura la publicación de dist y las rutas de React en Cloudflare Workers. |
 | index.html | Entrada en español con contenedor de la aplicación. |
 | .gitignore | Excluye dependencias, compilación y capturas locales. |
 | scripts/portatil.js | Integra los recursos compilados en el HTML para presentación. |
