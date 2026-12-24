@@ -1,0 +1,26 @@
+{
+  "name": "sport-wally",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/portatil.js",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "test:ui": "node tests/recorrido.js"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.10.0",
+    "lucide-react": "^0.562.0",
+    "@fontsource-variable/manrope": "^5.2.6"
+  },
+  "devDependencies": {
+    "vite": "^7.3.0",
+    "@vitejs/plugin-react": "^5.1.2",
+    "tailwindcss": "^4.1.18",
+    "@tailwindcss/vite": "^4.1.18",
+    "playwright": "^1.57.0"
+  }
+}
