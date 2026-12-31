@@ -16,7 +16,7 @@ SPORT 3 es una demostración de reservas en español para el complejo de Miraflo
 ## Diseño y accesibilidad
 
 - Respetar el plano y el logo blanco entregados, la composición de la guía de identidad y la tipografía Montserrat. Usar carbón (#151515), paneles #1E1E1E, naranja #FF6500 para seleccionar, verde #22C55E para indicar disponibilidad y rojo para errores.
-- En escritorio, asignar tres cuartos del ancho al mapa y uno a Tu reserva. Respetar un ancho mínimo de 300 px para el panel y apilar las vistas en móvil.
+- En escritorio, dar el protagonismo al plano cuadrado (`1:1`, visible completo al entrar) a la izquierda y ubicar Tu reserva compacto (`máx. 440 px`, mínimo `300 px`) justo a su lado sin huecos excesivos, alineando el contenedor con ambas tarjetas. Tu reserva conserva una proporción fija respecto al plano y escala todos sus controles en conjunto para no deformarse. Apilar las vistas en móvil.
 - Mostrar el complejo de noche desde arriba. Mantener iluminadas las reservadas con candado y encender en secuencia los reflectores de una cancha libre al pasar el cursor o enfocarla. Abrir el detalle 3D solo al elegir una cancha libre y conservar Volver al mapa. Mantener el plano interactivo sin WebGL y respetar movimiento reducido.
 - Mantener fecha y hora visibles, con iconos, textos y estados accesibles por teclado y tacto. Comprobar la legibilidad en celular y escritorio.
 

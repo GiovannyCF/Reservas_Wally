@@ -335,22 +335,162 @@ select {
   transform: scale(0.99);
 }
 .reserva-grid {
+  --separacion-reserva: clamp(16px, 1.4vw, 24px);
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(300px, 1fr);
-  gap: clamp(16px, 1.4vw, 24px);
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr);
+  align-items: start;
+  gap: var(--separacion-reserva);
 }
 @media (min-width: 901px) {
+  #root:has(.reserva-grid) {
+    --separacion-reserva: clamp(16px, 1.4vw, 24px);
+    --alto-plano: max(
+      320px,
+      min(calc(100svh - 248px), calc((95vw - var(--separacion-reserva) - 78.32px) / 1.5946))
+    );
+    --ancho-panel: clamp(300px, calc((var(--alto-plano) + 88px) * 0.5945946), 440px);
+    --u-panel: calc(var(--ancho-panel) / 440);
+  }
   #root:has(.reserva-grid) .contenedor {
-    width: min(1600px, 95%);
+    width: min(
+      1760px,
+      95%,
+      calc(var(--alto-plano) + 26px + var(--ancho-panel) + var(--separacion-reserva))
+    );
+  }
+  #root:has(.reserva-grid) main {
+    padding-bottom: 14px;
+  }
+  #root:has(.reserva-grid) .barra {
+    height: 54px;
+  }
+  #root:has(.reserva-grid) .cabecera {
+    padding: 10px 0 8px;
+  }
+  #root:has(.reserva-grid) .cabecera h1 {
+    font-size: clamp(1.95rem, 2.5vw, 2.45rem);
+  }
+  #root:has(.reserva-grid) .cabecera p {
+    margin-top: 2px;
+  }
+  #root:has(.reserva-grid) .mapa:not(.grande) {
+    width: 100%;
+    padding: 10px 12px 0;
+  }
+  #root:has(.reserva-grid) .filtros button {
+    min-height: 32px;
+    padding: 4px 16px;
+  }
+  #root:has(.reserva-grid) .escena {
+    margin-top: 6px;
+  }
+  #root:has(.reserva-grid) .leyenda {
+    min-height: 36px;
+    padding: 4px 0;
   }
   .reserva-grid {
-    min-height: min(50vw, 800px, 100svh - 235px);
+    grid-template-columns: minmax(0, 1fr) var(--ancho-panel);
+    align-items: center;
   }
-  .panel {
+  .reserva-grid .panel {
+    width: 100%;
+    aspect-ratio: 440 / 740;
+    align-self: center;
+    padding: calc(var(--u-panel) * 24);
+    gap: calc(var(--u-panel) * 26);
     justify-content: space-between;
+  }
+  .reserva-grid .panel > h2 {
+    font-size: calc(var(--u-panel) * 24.32);
+    padding-bottom: calc(var(--u-panel) * 18);
+    gap: calc(var(--u-panel) * 9);
+  }
+  .panel > h2 svg {
+    width: calc(var(--u-panel) * 24);
+    height: calc(var(--u-panel) * 24);
+  }
+  .panel h3,
+  .panel .sub {
+    font-size: calc(var(--u-panel) * 15.68);
+  }
+  .panel h3 svg,
+  .panel .sub svg {
+    width: calc(var(--u-panel) * 18);
+    height: calc(var(--u-panel) * 18);
+  }
+  .panel .fila {
+    gap: calc(var(--u-panel) * 9);
+  }
+  .panel .mes {
+    font-size: calc(var(--u-panel) * 13.05);
+  }
+  .panel .mes .icono {
+    width: calc(var(--u-panel) * 34);
+    height: calc(var(--u-panel) * 34);
+  }
+  .panel .mes .icono svg {
+    width: calc(var(--u-panel) * 19);
+    height: calc(var(--u-panel) * 19);
+  }
+  .panel .dias {
+    gap: calc(var(--u-panel) * 10);
+  }
+  .panel .dias button {
+    min-height: calc(var(--u-panel) * 84);
+    padding: calc(var(--u-panel) * 11) 0;
+    font-size: calc(var(--u-panel) * 12);
+    border-radius: calc(var(--u-panel) * 9);
+  }
+  .panel .dias b {
+    font-size: calc(var(--u-panel) * 24.32);
+  }
+  .panel .horas {
+    gap: calc(var(--u-panel) * 11);
+  }
+  .panel .horas button {
+    min-height: calc(var(--u-panel) * 54);
+    padding: calc(var(--u-panel) * 8) 0;
+    font-size: calc(var(--u-panel) * 13.65);
+    border-radius: calc(var(--u-panel) * 9);
+  }
+  .panel > label select {
+    min-height: calc(var(--u-panel) * 46);
+    padding: calc(var(--u-panel) * 8) calc(var(--u-panel) * 12);
+    font-size: calc(var(--u-panel) * 13.65);
+    border-radius: calc(var(--u-panel) * 9);
   }
   .panel .resumen {
     margin-top: 0;
+    padding-top: calc(var(--u-panel) * 18);
+  }
+  .panel .cancha-select {
+    gap: calc(var(--u-panel) * 9);
+  }
+  .panel .cancha-select svg {
+    width: calc(var(--u-panel) * 18);
+    height: calc(var(--u-panel) * 18);
+  }
+  .panel .cancha-select select {
+    width: calc(var(--u-panel) * 128);
+    min-height: calc(var(--u-panel) * 28);
+    font-size: calc(var(--u-panel) * 17.6);
+  }
+  .panel .resumen small {
+    font-size: calc(var(--u-panel) * 12.675);
+  }
+  .panel .resumen b {
+    font-size: calc(var(--u-panel) * 27.75);
+  }
+  .panel .accion {
+    min-height: calc(var(--u-panel) * 58);
+    padding: calc(var(--u-panel) * 10) calc(var(--u-panel) * 12);
+    gap: calc(var(--u-panel) * 14);
+    font-size: calc(var(--u-panel) * 17.1);
+    border-radius: calc(var(--u-panel) * 12);
+  }
+  .panel .accion svg {
+    width: calc(var(--u-panel) * 21);
+    height: calc(var(--u-panel) * 21);
   }
 }
 .panel,
@@ -364,6 +504,7 @@ dialog {
   box-shadow: 0 14px 40px #0003;
 }
 .panel {
+  container-type: inline-size;
   padding: 22px clamp(14px, 1.3vw, 24px);
   display: flex;
   flex-direction: column;
@@ -377,6 +518,25 @@ dialog {
   font-size: 0.87rem;
   text-transform: capitalize;
   gap: 3px;
+  white-space: nowrap;
+}
+.mes-corto {
+  display: none;
+}
+@container (max-width: 290px) {
+  .mes-largo {
+    display: none;
+  }
+  .mes-corto {
+    display: inline;
+  }
+  .panel .mes {
+    gap: 0;
+  }
+  .panel .mes .icono {
+    width: calc(var(--u-panel, 1px) * 28);
+    height: calc(var(--u-panel, 1px) * 28);
+  }
 }
 .opcion {
   padding: 8px 0;
@@ -448,9 +608,10 @@ dialog {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  flex: 1;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1;
   margin-top: 12px;
-  min-height: 360px;
   background: #111;
   border-radius: 13px;
 }
@@ -595,9 +756,8 @@ dialog {
   border-radius: 0;
 }
 .grande .escena {
-  width: min(100%, 135svh);
-  margin-inline: auto;
-  min-height: 0;
+  width: min(100%, max(0px, 100dvh - 150px));
+  margin: auto;
 }
 body:has(dialog[open], .grande) {
   overflow: hidden;
@@ -732,9 +892,6 @@ small,
   }
 }
 @media (max-height: 805px) and (min-width: 901px) {
-  .reserva-grid {
-    min-height: min(50vw, 100svh - 183px);
-  }
   .barra {
     height: 58px;
   }
@@ -743,23 +900,6 @@ small,
   }
   .cabecera h1 {
     font-size: 2.4rem;
-  }
-  .panel {
-    gap: 10px;
-    padding-block: 17px;
-  }
-  .panel h2 {
-    padding-bottom: 11px;
-  }
-  .opcion {
-    padding: 5px 0;
-    min-height: 36px;
-  }
-  .resumen {
-    padding-top: 9px;
-  }
-  .accion {
-    min-height: 46px;
   }
 }
 @media (max-width: 900px) {
@@ -791,16 +931,6 @@ small,
   }
   .reserva-grid {
     grid-template-columns: 100%;
-  }
-  .escena {
-    aspect-ratio: 1.25;
-    flex: auto;
-    min-height: 0;
-  }
-  .grande .escena {
-    max-height: calc(100dvh - 170px);
-    margin: auto;
-    flex: none;
   }
   .cabecera {
     padding: 22px 0 16px;
@@ -855,7 +985,6 @@ small,
   }
   .escena {
     margin-top: 9px;
-    aspect-ratio: 1.07;
   }
   .marcador {
     font-size: 0.73rem;

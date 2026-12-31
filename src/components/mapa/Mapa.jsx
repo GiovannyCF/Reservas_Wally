@@ -100,14 +100,14 @@ export default function Mapa({
         <div
           key={c.id}
           className={estados[c.id] + (hover === c.id ? ' iluminada' : '')}
-          style={{ ...pos(c), width: c.w / 1.254 + '%', height: c.d + '%' }}
+          style={{ ...pos(c), width: c.w / 1.254 + '%', height: c.d / 1.254 + '%' }}
         />
       ))}
     </div>
   )
   const detalle = webgl && foco && campo
   function pos(c) {
-    return { left: c.x / 1.254 + 50 + '%', top: c.z + 50 + '%' }
+    return { left: c.x / 1.254 + 50 + '%', top: c.z / 1.254 + 50 + '%' }
   }
   return (
     <section aria-label="Mapa del complejo" className={'mapa ' + (grande ? 'grande' : '')}>
@@ -187,7 +187,7 @@ export default function Mapa({
                 className={
                   'zona ' + estado + (oculta ? ' atenuada' : '') + (c.futbol ? '' : ' wally')
                 }
-                style={{ ...pos(c), width: c.w / 1.254 + '%', height: c.d + '%' }}
+                style={{ ...pos(c), width: c.w / 1.254 + '%', height: c.d / 1.254 + '%' }}
                 aria-pressed={seleccion}
                 aria-label={nombre}
                 aria-disabled={!libre}

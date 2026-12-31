@@ -53,13 +53,26 @@ try {
     await page.waitForTimeout(1500)
     await foto('inicio')
     assert.equal(await page.locator('.escena canvas').count(), 1)
+    const escena = await page.locator('.escena').boundingBox()
+    assert.ok(Math.abs(escena.width - escena.height) < 1, 'El plano debe conservar su proporción')
     assert.equal(await btn('Ver en 3D').count(), 0)
-    if (width >= 1366) {
+    if (width >= 1024) {
       const mapa = await page.locator('.mapa').boundingBox()
       const panel = await page.locator('.panel').boundingBox()
-      assert.ok(Math.abs(mapa.width / (mapa.width + panel.width) - 0.75) < 0.01)
-      assert.ok(panel.x > mapa.x && panel.y === mapa.y)
-      assert.ok(panel.y + panel.height <= height)
+      assert.ok(panel.width >= 300 && panel.width <= 442, 'Tu reserva debe mantenerse compacto')
+      assert.ok(mapa.width > panel.width, 'El mapa debe ser el protagonista en escritorio')
+      assert.ok(
+        panel.x - (mapa.x + mapa.width) <= 28,
+        'No debe haber un hueco excesivo entre el mapa y Tu reserva',
+      )
+      assert.ok(panel.y + panel.height <= height, 'Tu reserva debe caber completo en pantalla')
+      assert.ok(mapa.y + mapa.height <= height, 'El plano completo debe caber en pantalla')
+      assert.ok(
+        Math.abs(panel.height - mapa.height) < 2 && Math.abs(panel.y - mapa.y) < 2,
+        'Tu reserva debe alinearse en alto con el mapa',
+      )
+      if (width >= 1440) assert.ok(escena.width >= 640, 'El mapa debe verse grande en escritorio')
+      if (width === 1366) assert.ok(escena.width >= 500, 'El mapa debe aprovechar la altura')
     }
     const dialog = page.getByRole('dialog')
     const admin = page.getByRole('link', { name: 'Administración', exact: true })

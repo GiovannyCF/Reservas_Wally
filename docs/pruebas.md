@@ -8,7 +8,7 @@ Playwright fija la hora a las 10:30 del 24 de diciembre de 2026. Los recorridos 
 
 ## Ensayo manual
 
-- Comprobar en escritorio el reparto 75/25. Pasar el cursor por una cancha libre y retirarlo antes de terminar la secuencia. Verificar que se apagan los focos, que la reservada mantiene su luz y candado y que solo al elegir una libre aparece Volver al mapa.
+- Comprobar en escritorio que el mapa cuadrado (`1:1`) sea el protagonista a la izquierda, visible completo al entrar, y que Tu reserva (`300–440 px`, proporción `440:740` respecto a la altura del mapa) quede justo a su lado sin huecos excesivos ni controles deformados. Pasar el cursor por una cancha libre y retirarlo antes de terminar la secuencia. Verificar que se apagan los focos, que la reservada mantiene su luz y candado y que solo al elegir una libre aparece Volver al mapa.
 - En Administración seleccionar Fútbol y luego Fútbol 2. Cambiar a Vóley y comprobar que la agenda contiene solo Wally 1, 2 y 3. Pulsar Todas para recuperar las seis canchas.
 
 - Con ejemplos iniciales, seleccionar mañana a las 20 h y Wally 2. Probar el teclado, la vista ampliada, Escape y la vuelta al mapa. Confirmar con un nombre ficticio. Verificar la invitación y el comprobante sin enviar mensajes.

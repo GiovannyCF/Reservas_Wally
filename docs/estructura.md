@@ -12,7 +12,7 @@ La aplicación compila desde la raíz. El paquete web y el portátil utilizan el
 | [src/main.jsx](../src/main.jsx) y [src/App.jsx](../src/App.jsx) | Router web o de archivo, navegación, historial y sesión compartida. |
 | [src/pages](../src/pages) | Canchas.jsx coordina la selección y la vista 3D. Administracion.jsx aplica el filtro de deporte y cancha a todas las secciones con fecha. |
 | [src/assets](../src/assets) | sport3.png y plano.png aportados por el proyecto. |
-| [src/data](../src/data) | canchas.js ubica los campos y demo.js define tarifas, nombres y configuración. |
+| [src/data](../src/data) | canchas.js ubica los campos sobre el plano cuadrado y demo.js define tarifas, nombres y configuración. |
 | [src/components](componentes.md) | Interfaz del mapa, reserva, elementos comunes y administración. En mapa/escena3d, [atletaWally.js](../src/components/mapa/escena3d/atletaWally.js) y [EquipoWally.jsx](../src/components/mapa/escena3d/EquipoWally.jsx) definen los jugadores de Wally. |
 | [src/reservas](../src/reservas) | disponibilidad.js calcula horarios y precios. motor.js valida cambios y caja. almacenamiento.js lee y persiste. useReservas.js sincroniza React. |
 | [src/styles](../src/styles) | index.css importa Tailwind y administracion.css y define los estilos compartidos. |

@@ -32,9 +32,9 @@ function Camara({ campo, reducido }) {
       z + 125 * Math.cos(elev) * Math.cos(az),
     )
     c.lookAt(x, u * 1.4, z)
-    const alto = Math.max(f ? 29 : 17, (f ? 73 : 22) / ratio)
+    const alto = Math.max(f ? 29 : 26, (f ? 73 : 28) / ratio)
     const zoom = 1 + Math.pow(1 - inicio.current, 3) * 0.1
-    c.top = T.MathUtils.lerp(50, alto / 2, u) * zoom
+    c.top = T.MathUtils.lerp(62.7, alto / 2, u) * zoom
     c.bottom = -c.top
     c.right = T.MathUtils.lerp(62.7, (alto * ratio) / 2, u) * zoom
     c.left = -c.right
@@ -212,12 +212,14 @@ function Escenario({ estados, elegida, hover, foco, reducido }) {
         <meshBasicMaterial color="#15281e" />
       </mesh>
       <mesh rotation-x={-Math.PI / 2}>
-        <planeGeometry args={[125.4, 100]} />
+        <planeGeometry args={[125.4, 125.4]} />
         <meshBasicMaterial color="#848799" map={fondo} />
       </mesh>
-      <mesh geometry={geo}>
-        <meshStandardMaterial vertexColors color="#a5abbb" />
-      </mesh>
+      <group scale={[1, 1, 1.254]}>
+        <mesh geometry={geo}>
+          <meshStandardMaterial vertexColors color="#a5abbb" />
+        </mesh>
+      </group>
       {canchas.map((c) => (
         <Campo
           key={c.id}

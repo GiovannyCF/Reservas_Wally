@@ -1,5 +1,49 @@
 # Historial de cambios
 
+## 2026-12-28 · Tu reserva con proporción fija frente al plano
+
+A pedido del usuario, se cambió la relación de aspecto del panel Tu reserva en src/styles/index.css para que se adapte al tamaño del plano sin deformarse: su ancho se deriva de la altura del mapa con proporción `440:740` (entre 300 y 440 px), usa `aspect-ratio: 440 / 740` y escala en conjunto rellenos, tipografías, botones, selector e iconos con la unidad `--u-panel` basada en el ancho del panel. Se ajustó `--alto-plano` para considerar también el ancho disponible, el contenedor suma el ancho real del panel y la rejilla usa `var(--ancho-panel)` con alineación centrada. Se actualizaron AGENTS.md, docs/canchas.md, docs/pruebas.md y memory.md. Por indicación del usuario no se ejecutaron pruebas en este paso; quedan pendientes para la revisión.
+
+## 2026-12-28 · Panel Tu reserva proporcional al mapa
+
+A pedido del usuario, se alineó la altura de Tu reserva con la del mapa en escritorio (`align-items: stretch`, `justify-content: space-between` y `margin-top: 0` en `.resumen`), conservando su ancho compacto (`máx. 440 px`) y escalando suavemente padding, encabezado, botones de fecha, horas, selector de duración y CTA con `clamp(..., svh, ...)` en src/styles/index.css (respetando `min-height: 28px` del selector de cancha mediante `.panel > label select`). Se retiraron los overrides antiguos de `.panel` en `max-height: 805px` y se añadió la verificación de alineación vertical en tests/recorrido.js. Pasaron pnpm build (web y portátil) y pnpm test:ui en Edge en los cinco tamaños más el recorrido táctil sin WebGL.
+
+## 2026-12-28 · Restauración de la orientación original del plano
+
+A pedido del usuario, se revirtió la rotación de 90° en src/components/mapa/escena3d/Complejo.jsx y src/components/mapa/Mapa.jsx para devolver Fútbol 1, 2 y 3 a la izquierda y Wally 1, 2 y 3 arriba a la derecha, conservando el encuadre compacto sin huecos, el mapa protagonista `1:1` visible completo al entrar y el panel Tu reserva (`máx. 440 px`). Se actualizó docs/canchas.md y memory.md. Pasaron pnpm build (web y portátil) y pnpm test:ui en Edge en los cinco tamaños más el recorrido táctil sin WebGL.
+
+## 2026-12-28 · Ajuste compacto entre mapa protagonista y Tu reserva
+
+Para eliminar el hueco vacío entre el mapa y Tu reserva en escritorio, se cambió `.reserva-grid` en src/styles/index.css a `minmax(0, 1fr) minmax(300px, 440px)` con `align-items: center`, y se ajustó el contenedor a `min(1760px, 95%, calc(var(--alto-plano) + 26px + 440px + var(--separacion-reserva)))`. Se conservó la rotación de 90° (`Fútbol` arriba, `Wally` a la derecha, techo rojo abajo), la proporción `1:1` sin deformación y la visibilidad completa al entrar. Se actualizaron tests/recorrido.js, AGENTS.md, docs/canchas.md, docs/pruebas.md y memory.md. Pasaron pnpm build (web y portátil) y pnpm test:ui en Edge en todos los tamaños más el recorrido táctil sin WebGL.
+
+## 2026-12-28 · Rotación de 90° del plano (Fútbol arriba, Wally a la derecha, techo rojo abajo)
+
+A pedido del usuario, se rotó la vista aérea 90° en sentido horario en src/components/mapa/escena3d/Complejo.jsx (`group` con `rotation-y={-Math.PI / 2}` y cámara ajustada) y en src/components/mapa/Mapa.jsx (imagen alternativa rotada y transformación de `estilo(c)` para botones HTML), manteniendo la proporción `1:1` y el acercamiento 3D original para Fútbol y Wally. Se actualizaron docs/canchas.md y memory.md. Pasaron pnpm build (web y portátil) y pnpm test:ui en Edge en los cinco tamaños más el recorrido táctil sin WebGL.
+
+## 2026-12-28 · Plano completo visible al entrar en escritorio
+
+Con confirmación del usuario, se ajustó `.mapa:not(.grande)` en src/styles/index.css usando `--alto-plano: max(320px, calc(100svh - 248px))` y `padding-bottom: 14px` en `main` del inicio para que el plano cuadrado se vea completo sin desplazar en `1440 × 900`, `1366 × 768` y `1024 × 768`, manteniendo la proporción `1:1`, el mapa grande, el reparto 50/50 y el panel Tu reserva compacto y centrado en la mitad derecha. Se actualizó tests/recorrido.js para comprobar el encuadre completo en todos los tamaños `>= 1024 px`. Pasaron pnpm build (web y portátil) y pnpm test:ui en Edge en los cinco tamaños más el recorrido táctil sin WebGL. Se revisaron las capturas de 1440, 1366, 1024 y 390 px.
+
+## 2026-12-28 · Proporción compacta de Tu reserva en el inicio
+
+A pedido del usuario, se ajustó el panel Tu reserva en src/styles/index.css para evitar que sus botones y espacios se deformaran al crecer la columna derecha. En escritorio, el panel conserva un ancho máximo de 440 px (mínimo 300 px), controles compactos y ritmo vertical uniforme (`justify-content: flex-start`), centrado dentro de la mitad derecha (y alineado arriba cuando el alto es `<= 805 px` para mantenerse completo en pantalla). Se actualizó tests/recorrido.js y las guías AGENTS.md, docs/canchas.md, docs/pruebas.md y memory.md. Pasaron pnpm build (web y portátil) y pnpm test:ui en Edge en los cinco tamaños más el recorrido táctil sin WebGL.
+
+## 2026-12-28 · Mapa más grande manteniendo 50/50 y proporción 1:1
+
+Se eliminó el tope de ancho dependiente de la altura en src/styles/index.css para aprovechar el 96 % de la pantalla (hasta 1760 px) en escritorio, conservando el reparto 50/50 y el plano cuadrado sin deformar. Se compactaron ligeramente la barra superior, cabecera, filtros, relleno del mapa y leyenda solo en el inicio para encajar el mapa ampliado (~655 × 655 px) en 1440 × 900. Se ajustó tests/recorrido.js para comprobar que el mapa ocupa al menos el 45 % del ancho en escritorio (>= 1366 px) y cabe completo en 1440 × 900. Se actualizaron docs/canchas.md y memory.md. Pasaron pnpm build (web y portátil) y pnpm test:ui en Edge en los cinco tamaños más el recorrido táctil sin WebGL.
+
+## 2026-12-28 · Reparto 50/50 en el inicio
+
+A pedido del usuario, se cambió la distribución de escritorio de 75/25 a 50/50 entre el mapa cuadrado y el panel Tu reserva en src/styles/index.css, sin deformar el plano y conservando el mínimo de 300 px para el panel y la pila vertical en móvil. Se actualizaron AGENTS.md, docs/canchas.md, docs/pruebas.md y la verificación de reparto en tests/recorrido.js. Pasaron pnpm test (12), pnpm build (web y portátil) y pnpm test:ui en Edge en los cinco tamaños más el recorrido táctil sin WebGL. Se revisaron las capturas de 1440, 1366, 1024 y 390 px.
+
+## 2026-12-28 · Encuadre de la página de reservas
+
+Se ajustó el ancho de la página a la altura de escritorio en src/styles/index.css para mostrar el plano cuadrado completo junto al panel. Se equilibró el espacio del panel y se adaptó el mes en src/components/reserva/Horario.jsx para evitar saltos de línea. Se actualizaron docs/canchas.md y tests/recorrido.js con la comprobación del encuadre. Pasaron las pruebas de lógica y la compilación. Se comprobó el recorrido visual en Edge para escritorio y móvil.
+
+## 2026-12-28 · Proporción del plano principal
+
+Se conservó la proporción cuadrada del plano de 1254 × 1254 px en la web. Se ajustaron el tamaño adaptable en src/styles/index.css, las coordenadas en src/data/canchas.js y la proyección en src/components/mapa/Mapa.jsx y escena3d/Complejo.jsx. Se actualizaron las guías de canchas y estructura. Se añadió una comprobación de proporción en tests/recorrido.js. Pasaron pnpm test, pnpm build y pnpm test:ui en escritorio, móvil y el HTML portátil, incluido el plano sin WebGL.
+
 ## 2026-12-24 · Inicio
 Se registraron las reglas en AGENTS.md, el punto de continuidad en memory.md y la navegación en docs/indice.md para separar el proyecto de las guías. Se revisó la estructura contra el plan aprobado.
 

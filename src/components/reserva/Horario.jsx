@@ -28,7 +28,12 @@ export default function Horario({ t, hoy, config, cambiar, ahora }) {
           >
             <ChevronLeft />
           </button>
-          {formato(fecha, { month: 'long', year: 'numeric' }).replace(' de ', ' ')}
+          <span className="mes-largo">
+            {formato(fecha, { month: 'long', year: 'numeric' }).replace(' de ', ' ')}
+          </span>
+          <span className="mes-corto">
+            {formato(fecha, { month: 'short', year: 'numeric' }).replace(' de ', ' ')}
+          </span>
           <button
             className="icono"
             onClick={() => elegir(sumar(inicio, 5), hora)}
