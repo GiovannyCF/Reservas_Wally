@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 2026-12-31 · Revisión del proyecto y README actualizado
+
+Se revisó el proyecto contra README.md y se actualizaron las capturas de .github/assets (canchas.png, mapa-movil.png, pago-movil.png y agenda-movil.png) con tomas recientes de 1440 y 390 px acordes al diseño actual. En README.md se precisaron la clave `sport3.demo.v1` y la conservación del almacén anterior de Sport Wally, el paso **Continuar** y el QR de demostración, el filtro **Todas / Fútbol / Vóley** de Administración y el reinicio desde ese panel. Se verificó que las referencias locales, los precios, los textos y los comandos coinciden con la aplicación. Pasaron pnpm test (12), pnpm build (web y portátil) y pnpm test:ui en Edge en los cinco tamaños más el recorrido táctil sin WebGL.
+
 ## 2026-12-28 · Tu reserva con proporción fija frente al plano
 
 A pedido del usuario, se cambió la relación de aspecto del panel Tu reserva en src/styles/index.css para que se adapte al tamaño del plano sin deformarse: su ancho se deriva de la altura del mapa con proporción `440:740` (entre 300 y 440 px), usa `aspect-ratio: 440 / 740` y escala en conjunto rellenos, tipografías, botones, selector e iconos con la unidad `--u-panel` basada en el ancho del panel. Se ajustó `--alto-plano` para considerar también el ancho disponible, el contenedor suma el ancho real del panel y la rejilla usa `var(--ancho-panel)` con alineación centrada. Se actualizaron AGENTS.md, docs/canchas.md, docs/pruebas.md y memory.md. Por indicación del usuario no se ejecutaron pruebas en este paso; quedan pendientes para la revisión.

@@ -1,13 +1,13 @@
-# SPORT 3 · 28/12/2026
+# SPORT 3 · 31/12/2026
 
-**Tarea en revisión.** Ajustar la relación de aspecto de **Tu reserva** en escritorio (`/`) para que se adapte al tamaño del plano sin deformar sus controles. El usuario indicó no ejecutar pruebas hasta que dé el aviso para iniciar la revisión.
+**Tarea completada.** Revisión del proyecto y puesta al día de `README.md`, incluidas las capturas de `.github/assets` tomadas de la interfaz actual (1440 y 390 px).
 
-**Archivos.** `src/styles/index.css`, `AGENTS.md`, `docs/canchas.md`, `docs/pruebas.md`, `docs/cambios.md` y `memory.md`.
+**Archivos.** `README.md`, `.github/assets/canchas.png`, `.github/assets/mapa-movil.png`, `.github/assets/pago-movil.png`, `.github/assets/agenda-movil.png`, `docs/cambios.md` y `memory.md`.
 
-**Decisiones.** El panel mantiene proporción fija `440:740` y ancho `clamp(300px, (alto del mapa) × 440/740, 440px)`; `aspect-ratio: 440 / 740` define su alto y todos los rellenos, textos, botones e iconos se escalan con `--u-panel` (`ancho del panel / 440`) para que no haya deformaciones. `--alto-plano` limita por altura y por ancho disponible; la rejilla usa `var(--ancho-panel)` con alineación centrada. El mapa conserva su proporción `1:1` y en móvil (`<= 900 px`) el apilado queda igual.
+**Decisiones.** El README refleja la clave `sport3.demo.v1` sin tocar el almacén anterior de Sport Wally, el paso **Continuar** con QR simulado, el filtro **Todas / Fútbol / Vóley** de Administración y el reinicio desde ese panel. Las guías de `docs` no necesitaban cambios de comportamiento.
 
-**Verificación.** No se ejecutaron pruebas ni compilación por indicación expresa del usuario; pendiente de revisión visual y de `pnpm test`/`pnpm build`/`pnpm test:ui` cuando lo solicite.
+**Verificación.** Pasaron `pnpm test` (12 pruebas), `pnpm build` (web y portátil, incluido `dist/SPORT-3.html`) y `pnpm test:ui` en Edge en 1440, 390, 1024, 320 y 1366 px más el recorrido táctil sin WebGL. Se comprobaron las referencias locales y los textos del recorrido contra la aplicación.
 
-**Observaciones / bloqueos.** Sin bloqueos. En pantallas muy altas (más de ~900 px de alto) el panel llega a su ancho máximo de 440 px y queda centrado verticalmente frente al mapa, que sigue creciendo.
+**Observaciones / bloqueos.** Sin bloqueos. No se encontró un archivo `/plan` en el repositorio ni en la configuración local.
 
-**Próximo paso.** Esperar la revisión del usuario y, si da el visto bueno, ejecutar las pruebas y compilación. Ver [guía del mapa](docs/canchas.md), [inventario](docs/estructura.md) e [historial](docs/cambios.md).
+**Próximo paso.** Listo para revisión del usuario; no se hizo commit. Ver [README](README.md), [guía de pruebas](docs/pruebas.md) e [historial](docs/cambios.md).

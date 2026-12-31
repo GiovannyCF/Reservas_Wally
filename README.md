@@ -17,16 +17,16 @@
 Elige un horario y explora las seis canchas desde arriba. Al seleccionar una, la cámara se acerca y muestra una jugada en 3D. Organiza el equipo, calcula el aporte por persona y consulta la misma reserva desde la agenda del encargado.
 
 > [!NOTE]
-> Prototipo con pagos simulados. Las reservas y los ajustes se guardan en `localStorage` en el mismo navegador y origen. El panel administrativo es público y los dispositivos no comparten datos. Usa nombres ficticios.
+> Prototipo con pagos simulados. Las reservas y los ajustes se guardan en `localStorage` (`sport3.demo.v1`) en el mismo navegador y origen; no se modifica el almacén anterior de Sport Wally. El panel administrativo es público y los dispositivos no comparten datos. Usa nombres ficticios.
 
 <a id="recorrido"></a>
 ## Prueba una reserva
 
 1. Elige **mañana a las 20:00** y selecciona **Wally 2**. En la demo inicial una hora cuesta Bs 60.
 2. Pulsa **Reservar cancha**, indica un nombre de ejemplo y ajusta la cantidad de jugadores. Con ocho jugadores, el aporte es Bs 7,50 por persona.
-3. Confirma la seña simulada de Bs 30. Puedes copiar la invitación desde **Mis reservas**.
+3. Pulsa **Continuar** y confirma la seña simulada de Bs 30 en el QR de demostración. Puedes copiar la invitación desde **Mis reservas**.
 4. Abre **Administración → Agenda**, pulsa **Vóley** y elige **Wally 2**. La reserva muestra un saldo de Bs 30. En **Reservas** puedes cobrarlo o gestionar la cancelación.
-5. Para repetir la presentación, usa **Reiniciar demo**. Se restablecen también los precios, los ajustes y la caja.
+5. Para repetir la presentación, usa **Reiniciar demo** en Administración. Se restablecen también los precios, los ajustes y la caja.
 
 <details>
   <summary><strong>Ver el recorrido en móvil</strong></summary>
@@ -40,7 +40,7 @@ Elige un horario y explora las seis canchas desde arriba. Al seleccionar una, la
 
 ## Panel administrativo
 
-En `/admin` puedes consultar ocupación e ingresos, gestionar las reservas y revisar la caja. Configura horarios, tarifas y mantenimiento por cancha. Elige entre seña, pago completo por QR o pago en cancha y activa la aprobación manual para probar el bloqueo temporal.
+En `/admin` puedes consultar ocupación e ingresos, gestionar las reservas y revisar la caja. Filtra por **Todas**, **Fútbol** o **Vóley** y por una cancha específica; el filtro se aplica a las cifras, la agenda y las reservas. Configura horarios, tarifas y mantenimiento por cancha. Elige entre seña, pago completo por QR o pago en cancha y activa la aprobación manual para probar el bloqueo temporal.
 
 <a id="instalacion"></a>
 ## Instalación
